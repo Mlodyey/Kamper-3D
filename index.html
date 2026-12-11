@@ -53,4 +53,4 @@ $('add').onclick=()=>{if(!draft)return;let l=Number($('length').value),w=Number(
 $('undo').onclick=()=>{parts.pop();clear();save();rebuild();paint()};$('export').onclick=()=>{let t=parts.map((p,i)=>[i+1,p.mat,Math.round(len(p.a,p.b)),p.w,p.h].join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Nr;Material;Dlugosc mm;Szerokosc mm;Grubosc mm\n'+t],{type:'text/csv'}));a.download='lista-ciecia.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 for(let k of ['L','W','H'])$('dim'+k).value=dim[k];$('dims').onclick=()=>{let next={};for(let k of ['L','W','H'])next[k]=Number($('dim'+k).value);if(Object.values(next).some(v=>!Number.isFinite(v)||v<500||v>10000))return;if(parts.length){$('info').textContent='Usuń elementy przed zmianą wymiarów';return}dim=next;draft=null;save();paint()};window.addEventListener('resize',paint);rebuild();
 draw();status.textContent='v14 WebGL • przytrzymaj strzałkę, rozglądaj się palcem';})();
-</script></html>
+</script><!-- pages refresh v14 --></html>
